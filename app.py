@@ -22,24 +22,32 @@ st.html(
     """
     <script>
     (() => {
-      let manifest = document.querySelector('link[rel="manifest"]');
-      if (!manifest) {
-        manifest = document.createElement("link");
-        manifest.rel = "manifest";
-        document.head.appendChild(manifest);
-      }
-      manifest.href = "/app/static/manifest.webmanifest";
-      if (!document.querySelector('link[rel="apple-touch-icon"]')) {
-        const icon = document.createElement("link");
-        icon.rel = "apple-touch-icon";
-        icon.href = "/app/static/icon-192.png";
-        document.head.appendChild(icon);
-      }
-      if (!document.querySelector('meta[name="apple-mobile-web-app-capable"]')) {
-        const capable = document.createElement("meta");
-        capable.name = "apple-mobile-web-app-capable";
-        capable.content = "yes";
-        document.head.appendChild(capable);
+      const appBase = new URL(".", location.href).pathname;
+      const documents = [document];
+      if (window.top !== window) documents.push(window.top.document);
+
+      for (const appDocument of documents) {
+        let manifest = appDocument.querySelector('link[rel="manifest"]');
+        if (!manifest) {
+          manifest = appDocument.createElement("link");
+          manifest.rel = "manifest";
+          appDocument.head.appendChild(manifest);
+        }
+        manifest.href = `${appBase}app/static/manifest.webmanifest`;
+
+        if (!appDocument.querySelector('link[rel="apple-touch-icon"]')) {
+          const icon = appDocument.createElement("link");
+          icon.rel = "apple-touch-icon";
+          icon.href = `${appBase}app/static/icon-192.png`;
+          appDocument.head.appendChild(icon);
+        }
+
+        if (!appDocument.querySelector('meta[name="apple-mobile-web-app-capable"]')) {
+          const capable = appDocument.createElement("meta");
+          capable.name = "apple-mobile-web-app-capable";
+          capable.content = "yes";
+          appDocument.head.appendChild(capable);
+        }
       }
     })();
     </script>

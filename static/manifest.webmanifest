@@ -2,7 +2,7 @@
   "name": "TrendPulse AI",
   "short_name": "TrendPulse",
   "description": "Explore live news trends, sentiment, and headlines.",
-  "start_url": "/",
+  "start_url": "../../",
   "scope": "/",
   "display": "standalone",
   "background_color": "#0b1020",
