@@ -1,0 +1,14 @@
+# Secrets and local config
+.env
+.streamlit/secrets.toml
+
+# Local data
+*.db
+
+# Python / tooling
+__pycache__/
+*.pyc
+.venv/
+venv/
+.vscode/
+.ipynb_checkpoints/
