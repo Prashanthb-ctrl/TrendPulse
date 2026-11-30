@@ -60,7 +60,7 @@ init_db()
 DATA_MODE = os.getenv("DATA_MODE", "auto").lower()
 NEWS_API_KEY = os.getenv("NEWS_API_KEY", "").strip()
 LLM_ON = bool(os.getenv("LLM_API_KEY", "").strip())
-PALETTE = {"Positive": "#22d3ee", "Neutral": "#a78bfa", "Negative": "#f472b6"}
+PALETTE = {"Positive": "#15803d", "Neutral": "#64748b", "Negative": "#dc2626"}
 PAGES = ["Dashboard", "AI Chat", "Trend Explorer", "Sentiment & Analytics",
          "Daily Digest", "Bookmarks", "About the Score"]
 
@@ -74,8 +74,10 @@ def safe_url(url):
 
 
 def style_fig(fig):
-    fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)",
-                      plot_bgcolor="rgba(0,0,0,0)", margin=dict(l=10, r=10, t=50, b=10))
+    fig.update_layout(template="plotly_white", paper_bgcolor="rgba(0,0,0,0)",
+                      plot_bgcolor="rgba(0,0,0,0)", font_color="#334155",
+                      colorway=["#2563eb", "#0f766e", "#f59e0b", "#7c3aed", "#e11d48", "#0891b2"],
+                      margin=dict(l=10, r=10, t=50, b=10))
     return fig
 
 

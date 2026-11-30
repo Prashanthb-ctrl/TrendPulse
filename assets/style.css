@@ -1,18 +1,102 @@
-:root { --cyan:#22d3ee; --purple:#a78bfa; --blue:#3b82f6; --pink:#f472b6; --text:#e2e8f0; --muted:#94a3b8; }
-.stApp { background: radial-gradient(circle at 10% 0%, #1e1b4b 0%, #0b1020 40%, #05070d 100%); color: var(--text); }
-section[data-testid="stSidebar"] { background: linear-gradient(180deg, #0b1224, #05070d); border-right: 1px solid rgba(34,211,238,.15); }
-h1 { background: linear-gradient(90deg, var(--cyan), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: -.02em; }
-.glass { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.10); border-radius: 18px; padding: 16px 18px; margin: 8px 0; backdrop-filter: blur(12px); box-shadow: 0 8px 32px rgba(0,0,0,.35); transition: transform .2s, border-color .2s; }
-.glass:hover { transform: translateY(-2px); border-color: rgba(34,211,238,.5); }
+:root {
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --teal: #0f766e;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #dbe5f1;
+  --surface: #ffffff;
+}
+
+.stApp {
+  background: linear-gradient(180deg, #eff6ff 0, #f8fafc 340px, #f8fafc 100%);
+  color: var(--text);
+}
+
+section[data-testid="stSidebar"] {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+[data-testid="stHeader"] {
+  background: rgba(248, 250, 252, .92);
+}
+
+h1 {
+  background: linear-gradient(90deg, var(--blue-dark), var(--teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -.02em;
+}
+
+.glass {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin: 8px 0;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, .06);
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+
+.glass:hover {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, .10);
+}
+
 .trend { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.trend h4 { margin: 4px 0; }
+.trend h4 { margin: 4px 0; color: var(--text); }
 .right { text-align: right; }
-.score { font-size: 2rem; font-weight: 800; background: linear-gradient(90deg, var(--cyan), var(--purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.score small { font-size: .9rem; color: var(--muted); -webkit-text-fill-color: var(--muted); }
-.growth.up { color: #34d399; } .growth.down { color: var(--pink); } .growth.flat { color: var(--muted); }
-.pill { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--cyan); border: 1px solid rgba(34,211,238,.4); border-radius: 999px; padding: 2px 10px; }
+.score { font-size: 2rem; font-weight: 800; color: var(--blue-dark); }
+.score small { font-size: .9rem; color: var(--muted); }
+.growth.up { color: #15803d; }
+.growth.down { color: #dc2626; }
+.growth.flat { color: var(--muted); }
+
+.pill {
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--blue-dark);
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+
 .muted { color: var(--muted); font-size: .85rem; }
-a { color: var(--cyan) !important; }
-div[data-testid="stMetric"] { background: rgba(255,255,255,.05); border-radius: 16px; padding: 12px 16px; border: 1px solid rgba(167,139,250,.25); }
-.stButton > button { border-radius: 12px; border: 1px solid rgba(34,211,238,.4); background: linear-gradient(135deg, rgba(59,130,246,.25), rgba(167,139,250,.25)); color: var(--text); }
-.stButton > button:hover { border-color: var(--cyan); box-shadow: 0 0 18px rgba(34,211,238,.35); }
+a { color: var(--blue-dark) !important; }
+
+div[data-testid="stMetric"] {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .04);
+}
+
+.stButton > button {
+  border-radius: 10px;
+  border: 1px solid #bfdbfe;
+  background: var(--surface);
+  color: var(--blue-dark);
+  transition: background .2s, border-color .2s, box-shadow .2s;
+}
+
+.stButton > button:hover {
+  border-color: var(--blue);
+  background: #eff6ff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, .12);
+}
+
+.stButton > button[kind="primary"] {
+  background: var(--blue);
+  color: #ffffff;
+  border-color: var(--blue);
+}
+
+.stButton > button[kind="primary"]:hover {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+}
