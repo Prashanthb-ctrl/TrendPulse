@@ -62,7 +62,7 @@ Edit `.env` (never commit it):
 RSS feeds need no key. Without any keys, the app still works, using RSS or demo data.
 
 ## Screenshots
-dashboards|ai chatbots
+dashboards | ai chatbots | trending in AI |
 
 ## Troubleshooting
 - **PowerShell blocks activation**: run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then activate again.
