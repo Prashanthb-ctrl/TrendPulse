@@ -62,7 +62,8 @@ Edit `.env` (never commit it):
 RSS feeds need no key. Without any keys, the app still works, using RSS or demo data.
 
 ## Screenshots
-_Add screenshots here: dashboard, chatbot, explorer, analytics._
+"C:\Users\Vishnu\Pictures\Screenshots\Screenshot 2026-11-30 222903.png"
+"C:\Users\Vishnu\Pictures\Screenshots\tr.png"
 
 ## Troubleshooting
 - **PowerShell blocks activation**: run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then activate again.
