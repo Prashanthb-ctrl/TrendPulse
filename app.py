@@ -22,12 +22,13 @@ st.html(
     """
     <script>
     (() => {
-      if (!document.querySelector('link[rel="manifest"]')) {
-        const manifest = document.createElement("link");
+      let manifest = document.querySelector('link[rel="manifest"]');
+      if (!manifest) {
+        manifest = document.createElement("link");
         manifest.rel = "manifest";
-        manifest.href = "/app/static/manifest.webmanifest";
         document.head.appendChild(manifest);
       }
+      manifest.href = "/app/static/manifest.webmanifest";
       if (!document.querySelector('link[rel="apple-touch-icon"]')) {
         const icon = document.createElement("link");
         icon.rel = "apple-touch-icon";
