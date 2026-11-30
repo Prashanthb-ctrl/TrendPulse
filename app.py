@@ -18,6 +18,33 @@ from modules.nlp import CATEGORIES, compute_trends, enrich, similar_pairs, summa
 
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title="TrendPulse AI", page_icon="⚡", layout="wide")
+st.html(
+    """
+    <script>
+    (() => {
+      if (!document.querySelector('link[rel="manifest"]')) {
+        const manifest = document.createElement("link");
+        manifest.rel = "manifest";
+        manifest.href = "/app/static/manifest.webmanifest";
+        document.head.appendChild(manifest);
+      }
+      if (!document.querySelector('link[rel="apple-touch-icon"]')) {
+        const icon = document.createElement("link");
+        icon.rel = "apple-touch-icon";
+        icon.href = "/app/static/icon-192.png";
+        document.head.appendChild(icon);
+      }
+      if (!document.querySelector('meta[name="apple-mobile-web-app-capable"]')) {
+        const capable = document.createElement("meta");
+        capable.name = "apple-mobile-web-app-capable";
+        capable.content = "yes";
+        document.head.appendChild(capable);
+      }
+    })();
+    </script>
+    """,
+    unsafe_allow_javascript=True,
+)
 st.markdown(f"<style>{(ROOT / 'assets' / 'style.css').read_text(encoding='utf-8')}</style>", unsafe_allow_html=True)
 init_db()
 

@@ -23,10 +23,15 @@ modules/chatbot.py      Retrieval, grounded answers, explainer modes, optional L
 database/db_manager.py  SQLite bookmarks (parameterised queries)
 data/demo_news.json     Sample articles for demo mode
 assets/style.css        Dark glassmorphism theme
+.streamlit/config.toml  Static asset serving for the installable web app
+static/                 PWA manifest and app icons
 ```
 
 ## Technologies
 Python 3.11+, Streamlit, Plotly, pandas, NumPy, scikit-learn (TF-IDF, cosine similarity), Requests, SQLite, python-dotenv.
+
+## Install the web app
+Open the [live app](https://prashanthb-ctrl-trendpulse-app-bdff1q.streamlit.app/) in Chrome or Edge and use the browser menu to install TrendPulse. On iPhone or iPad, open it in Safari, tap **Share**, then **Add to Home Screen**. An internet connection is required; the app does not cache news for offline use.
 
 ## Setup on Windows (VS Code)
 Open the project folder in VS Code, then open a terminal (Ctrl + `) and run:
