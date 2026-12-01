@@ -149,7 +149,7 @@ def page_dashboard(articles, trends):
 
 def page_chat(articles, trends):
     st.title("AI Chatbot")
-    st.caption("Grounded in the loaded articles: it never invents news or sources, and links every citation.")
+    st.caption("Ask general questions or ask about trends. News answers use loaded articles; the chatbot does not browse the web.")
     ss = st.session_state
     ss.setdefault("messages", [])
     ss.setdefault("last_topic", None)
@@ -178,10 +178,11 @@ def page_chat(articles, trends):
                 ss.messages.append({"role": "assistant", "content": res["text"], "sources": res["sources"]})
                 ss.last_topic = topic
 
-    prompt = picked or st.chat_input("Ask about a trend, e.g. 'Why is ransomware trending?'", max_chars=MAX_CHARS)
+    prompt = picked or st.chat_input("Ask anything, or ask about current trends", max_chars=MAX_CHARS)
     if prompt:
+        history = list(ss.messages)
         ss.messages.append({"role": "user", "content": prompt})
-        res = answer(prompt, articles, trends, ss.last_topic)
+        res = answer(prompt, articles, trends, ss.last_topic, history)
         ss.last_topic = res["topic"] or ss.last_topic
         ss.messages.append({"role": "assistant", "content": res["text"], "sources": res["sources"]})
     ss.messages = ss.messages[-40:]
@@ -189,7 +190,7 @@ def page_chat(articles, trends):
     if st.button("Clear chat"):
         ss.messages, ss.last_topic = [], None
         st.rerun()
-    st.caption(f"Answer engine: {'LLM (grounded in retrieved articles)' if LLM_ON else 'extractive (no LLM key set)'}")
+    st.caption(f"Answer engine: {'general AI with article context' if LLM_ON else 'article-based answers; configure LLM_API_KEY for general AI'}")
     for m in ss.messages:
         with st.chat_message(m["role"], avatar="🧑" if m["role"] == "user" else "⚡"):
             st.markdown(m["content"])
@@ -360,8 +361,9 @@ It combines four signals:
 **Sentiment** uses a transparent lexicon method (counting positive and negative words). It is a deliberate baseline;
 `sentiment()` in `modules/nlp.py` is the place to plug in a transformer model later.
 
-**Chatbot** answers are built only from loaded articles. Set `LLM_API_KEY` to let an OpenAI-compatible model
-phrase answers from those same articles.
+**Chatbot** answers general questions when an OpenAI-compatible LLM is configured. For current-events and
+TrendPulse questions, it supplies relevant loaded articles as context and links citations; it does not browse
+the web. Without `LLM_API_KEY`, answers fall back to the loaded articles.
 """)
 
 
@@ -391,9 +393,11 @@ with st.sidebar:
 
 if data_mode == "DEMO":
     st.warning("DEMO MODE: the articles shown are clearly labelled SAMPLE data from data/demo_news.json, not live news.")
-if not articles:
+if not articles and page != "AI Chat":
     st.error("No articles available. Check your internet connection, or set DATA_MODE=demo in your .env file.")
     st.stop()
+if not articles:
+    st.warning("No news articles are loaded. General AI chat still works when LLM_API_KEY is configured.")
 
 if page == "Dashboard":
     page_dashboard(articles, trends)

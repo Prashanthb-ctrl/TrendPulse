@@ -13,5 +13,9 @@ services:
         value: 3.12.3
       - key: DATA_MODE
         value: auto
+      - key: LLM_BASE_URL
+        value: https://generativelanguage.googleapis.com/v1beta/openai/
+      - key: LLM_MODEL
+        value: gemini-3.6-flash
       - key: TRENDPULSE_DB
         value: /tmp/trendpulse.db

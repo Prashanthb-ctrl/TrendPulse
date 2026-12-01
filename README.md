@@ -1,12 +1,12 @@
 # ⚡ TrendPulse AI: Intelligent Trending Topics Chatbot
 
-TrendPulse AI discovers trending topics from live news feeds, scores them, analyses sentiment, summarises
-articles, and lets you ask a grounded chatbot questions about what is happening. It never invents news:
-every answer is built from the articles it loaded and links to their sources.
+TrendPulse AI discovers trending topics from live news feeds, scores them, analyses sentiment, and summarises
+articles. Its AI chatbot can answer general questions and use loaded news articles as optional context for
+TrendPulse questions; it does not browse the web or fabricate article sources.
 
 ## Features
 - **Live trending dashboard**: topics, categories, trend score, growth, headlines, sources and dates
-- **Grounded AI chatbot**: TF-IDF retrieval, chat history, context-aware follow-ups, honest "not found" replies
+- **AI chatbot**: general-purpose answers, recent chat history, and optional context from relevant news articles
 - **AI explainer**: Beginner, 5 key points, Pros & cons, Future possibilities, Quiz me
 - **Trend explorer**: search, category and date filters, source filters, topic comparison, recommendations
 - **Sentiment and analytics**: positive/neutral/negative distribution, per-article sentiment, Plotly charts, similar-article detection
@@ -19,7 +19,7 @@ every answer is built from the articles it loaded and links to their sources.
 app.py                  Streamlit UI (pages, charts, chat)
 modules/news_fetcher.py RSS + NewsAPI fetching, demo fallback, error handling
 modules/nlp.py          Preprocessing, categories, keywords, sentiment, summaries, trend scoring
-modules/chatbot.py      Retrieval, grounded answers, explainer modes, optional LLM
+modules/chatbot.py      General AI answers, article retrieval/context, explainer modes
 database/db_manager.py  SQLite bookmarks (parameterised queries)
 data/demo_news.json     Sample articles for demo mode
 assets/style.css        Light indigo-and-sage theme
@@ -56,10 +56,12 @@ Edit `.env` (never commit it):
 |---|---|
 | `DATA_MODE` | `auto` (live, fall back to demo), `live`, or `demo` |
 | `NEWS_API_KEY` | Optional NewsAPI key, adds more sources |
-| `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL` | Optional OpenAI-compatible LLM for phrasing answers |
+| `LLM_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL` | OpenAI-compatible LLM for general answers; article-based fallback without a key |
 | `TRENDPULSE_DB` | Optional SQLite file path |
 
-RSS feeds need no key. Without any keys, the app still works, using RSS or demo data.
+RSS feeds need no key. Without an LLM key, the dashboard and article-based chatbot still work, but general AI
+answers are unavailable. For Render, add `LLM_API_KEY` under the service's private environment variables;
+never commit the key to the repository.
 
 ## Screenshots
 dashboards | ai chatbots | trending in AI |
