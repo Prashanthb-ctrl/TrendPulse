@@ -22,7 +22,7 @@ modules/nlp.py          Preprocessing, categories, keywords, sentiment, summarie
 modules/chatbot.py      Retrieval, grounded answers, explainer modes, optional LLM
 database/db_manager.py  SQLite bookmarks (parameterised queries)
 data/demo_news.json     Sample articles for demo mode
-assets/style.css        Dark glassmorphism theme
+assets/style.css        Light indigo-and-sage theme
 .streamlit/config.toml  Static asset serving for the installable web app
 static/                 PWA manifest and app icons
 ```

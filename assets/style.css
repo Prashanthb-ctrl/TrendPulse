@@ -6,7 +6,10 @@
   --sage: #4b8f83;
   --border: #e3e9f2;
   --surface: #ffffff;
+  --surface-soft: #f0f2fb;
 }
+
+:root { color-scheme: light; }
 
 .stApp {
   background: linear-gradient(180deg, #edf2fb 0, #f7f8fc 360px, #f7f8fc 100%);
@@ -117,4 +120,45 @@ div[data-testid="stMetricValue"] { color: var(--ink); }
 .stButton > button[kind="primary"]:hover {
   background: var(--indigo-dark);
   border-color: var(--indigo-dark);
+}
+
+.stApp [data-testid="stCaptionContainer"] {
+  color: var(--muted) !important;
+}
+
+[data-testid="stSelectbox"] .react-aria-ComboBox > div,
+[data-testid="stMultiSelect"] .react-aria-ComboBox > div {
+  background: var(--surface) !important;
+  border: 1px solid #cbd4e4 !important;
+  color: var(--ink) !important;
+}
+
+[data-testid="stSelectbox"] input[role="combobox"],
+[data-testid="stMultiSelect"] input[role="combobox"] {
+  background: transparent !important;
+  color: var(--ink) !important;
+}
+
+[role="listbox"],
+[role="option"] {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+}
+
+[role="option"]:hover {
+  background: var(--surface-soft) !important;
+}
+
+.stTextInput input,
+.stTextArea textarea,
+[data-testid="stChatInput"] textarea {
+  background: var(--surface) !important;
+  border-color: #cbd4e4 !important;
+  color: var(--ink) !important;
+}
+
+[data-testid="stChatMessage"] {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
 }
